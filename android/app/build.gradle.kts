@@ -19,9 +19,9 @@ android {
     signingConfigs {
         create("fixed") {
             storeFile = file("torchlight.keystore")
-            storePassword = "REMOVED"
-            keyAlias = "torchlight"
-            keyPassword = "REMOVED"
+            storePassword = System.getenv("KS_PASS") ?: ""
+            keyAlias = System.getenv("KEY_ALIAS") ?: ""
+            keyPassword = System.getenv("KEY_PASS") ?: ""
             storeType = "pkcs12"
         }
     }
